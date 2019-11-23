@@ -4,134 +4,20 @@
 | ---- | ------------- | -------------- |
 | GET | /bestSelling | Best Selling 조회 |
 
-### 요청 헤더
-
-```
-Authorization: token
-```
-
 ### 응답 바디
-
-포스터 조회 성공
-
-*주의*
-
-| 포스터 종류 : categoryIdx  | 종류별 항목   | 비고 |
-| -------------- | --------------- | -------------- |
-| 공모전 : 0 | 주제 : outline<br/>지원자격 : target<br/>시상내역 : benefit | |
-| 대외활동 : 1 | 지원자격 : outline<br/>활동내용 : target<br/>혜택 : benefit | |
-| 동아리(연합) : 2 | 활동분야 : outline<br/>모임시간 : period<br/>혜택 : benefit | subCategoryIdx : 0 |
-| 교내공지 : 3 | outline: "[{"columnName":"주제","columnContent":"주제내용"},<br/>{"columnName":"항목2","columnContent":"항목2내용"},<br/>{"columnName":"항목3","columnContent":"항목3내용"}]" | json string |
-| 인턴 : 4 | 모집분야 : outline<br/>지원자격 : target<br/>근무조건 : benefit | |
-| 기타 : 5 | 교내공지와 동일 | json string |
-| 동아리(교내) : 2 | 동아리(연합)과 동일 | subCategoryIdx : 1 |
-| 교육/강연 : 7 | 주제 : outline<br/>내용/커리큘럼 : target<br/>일정/기간 : period | |
-| 장학금/지원 : 8 | 인원/혜택 : benefit<br/>대상 및 조건 : target<br/>기타사항 : outline | |
-
-| 메소드  | 경로            | 내용             |
-| ---- | ------------- | -------------- |
-| GET | /poster | 다수 포스터 조회 |
-
-### 요청 헤더
-
-```
-Authorization: token
-```
-
-### 응답 바디
-
-포스터 조회 성공
-
-*주의*
 
 ```
 {
-    "status": 200,
-    "message": "포스터 조회 성공",
+    "success": true,
+    "message": "Best Selling 리스트 조회 성공",
     "data": {
-        "posters": [
-            {
-                "posterIdx": 1,
-                "categoryIdx": 0, //카테고리 분류, 0은 공모전, 1은 대외활동, 2는 동아리, 3은 교내공지, 4는 채용, 5는 기타
-                + "subCategoryIdx": 0 //소분류
-                "photoUrl": "https://s3.ap-northeast-2.amazonaws.com/project-hs/b95085abde0a45b8bb044cc1edbceb0b.png",
-                "thumbPhotoUrl" : "https://project-hs.s3.ap-northeast-2.amazonaws.com/85849fa4b8f2379d7a49013da5694855-thumbnail",
-                "photoUrl2": "https://s3.ap-northeast-2.amazonaws.com/project-hs/b95085abde0a45b8bb044cc1edbceb0b.png", //상세이미지 주소
-                "posterName": "2019 에스원아이디어 공모전",
-                "posterRegDate": "2019-01-22 00:35:49",
-                "posterStartDate": "2018-11-19 00:00:00", //접수 시작날짜
-                "posterEndDate": "2019-02-11 23:59:59", //접수 마감날짜
-                "posterWebSite": "www.s1-idea.co.kr",
-                "posterWebSite2": "www.s1-idea.co.kr",
-                //"isSeek": 0, //채용포스터인지 일반포스터면 0, 채용포스터면 1
-                "outline": "언제나 안심 <에스원> 에서 모두가 안심할 수 있는 첨단 미래를 만들기 위한 <2019 에스원 아이디어 공모전>을 개최합니다.", //포스터 개요나 주제
-                "target": "국내 거주 대학(원)생 또는 일반인, 팀 지원 시 3인 이내 구성", //지원자격 및 타겟층
-                "period": "3월중", //활동기간
-                "benefit": "대상(1명/팀): 500만원/ 최우수상(2명/팀): 각 300만원 / 우수상(3명/팀): 각 100만원 / 장려상(4명/팀): 각 50만원 (※ 우수 작품이 없을 시 상금, 상격 및 수상인원 등은 변동 될 수 있습니다.)", //시상내역, 상금 및 이익
-                "documentDate": "23:59", //지원마감시간
-                "contentIdx": 200, //공모전이나 대외활동일 때 내용분류, 200은 공모전/경진대회, 201은 서포터즈, 202는 해외탐방, 203은 봉사단, 204는 기자단, 205는 강연, 206은 멘토링, 207은 행사/페스티벌, 208은 캠프, 209는 토론/경연, 210은 기타
-                "hostIdx": 20000, //주최기간, 10000은 대기업, 20000은 중견기업, 30000은 강소기업, 40000은 스타트업, 50000은 공사/공기업/공공기관, 60000은 외국계기업, 70000은 중앙정부/기관, 75000은 지방자치단체, 80000은 협회/재단, 85000은 비영리단체/학회, 90000은 동아리, 95000은 기타
-                "posterDetail": "● 응모 자격\n- 국내 거주 대학(원)생 또는 일반인\n※ 팀 지원 시 3인 이내 구성\n\n ● 응모 분야\n- A.I를 활용한 안전/안심 서비스\n- 사회문제 해결을 위한 신사업 아이디어\n- 스마트시티 관련 서비스(안전/안심)\n\n ● 응모 일정\n- 접수 기간: 2018년 11월 19일(월)~ 2019년 1월 14일(월) 오후 5시까지\n11.19~01.14\n- 예선 발표 : 2019년 1월 18일(금) 온라인 홈페이지 공지 및 개별연락\n01.18\n- 창의교육 : 2019년 1월 23일(수) 예선 합격자 限\n- 멘토링 프로그램 : 2019년 1월 23일(수) ~ 2월 13일(수)\n- 결선 PT 심사 및 시상식 : 2019년 2월 13일(수) 에스원 본사(서울 중구 소재)\n02.13\n\n ● 제출 방법\n- 제출 형식 : 자유 형식, 용량 30MB 이하\n- 제출 파일 : \n① PPT 1부(가로 방향, 10매 내외)\n② PDF 변환 파일 1부 \n③ 워드(DOC) 요약본 1부 (세로 방향, 1매)\n- 필수 포함 내용 : 제안배경, 제안내용, 기대효과\n※ 모든 파일은 zip 파일로 압축하여 제출\n※ 2개 작품 이상 접수 시 1개 작품씩 개별 접수\n※ 파일 내, 개인정보(이름 및 소속 등) 기재 금지\n\n ● 접수방법\n- 공모전 홈페이지(www.s1-idea.co.kr)를 통한 온라인 제출\n※ 오프라인 접수는 받지 않습니다.\n\n ● 유의 사항\n 개인 및 팀 별 출품 작품 수의 제한은 없습니다.\n 타 주제 간 또는 동일주제 내 여러 작품 응모는 가능하나 중복 수상은 불가합니다.\n 동일 작품이 접수될 경우 가장 먼저 접수된 작품만 인정됩니다.\n 응모된 작품에 대한 저작권은 응모자에게 있습니다.\n 해당 공모전의 수상작에 선정될 경우 주최측은 공모전의 취지, 목적을 달성하기 위한 \n 필요한 한도 내에서 해당 수상작을 이용(재편집, 가공 포함)할 수 있습니다.\n 또한, 주최측은 공모전 수상작에 대한 저작재산권의 전부 또는 일부를 우선적으로 양수하거나 이용허락을 받을 수 있으며 범위 및 대가에 대해서는 별도로 협의하여 정할 수 있습니다.  (단, 단순 이용허락만으로 주최측의 완전한 이용을 보장할 수 없는 경우 해당 수상작의 저작재산권은 주최측에 귀속됩니다.단, 이에 대한 대가는 별도 협의로 정합니다.)\n 마감 시간 이후에는 접수가 불가하오니, 반드시 기한 엄수해주시기 바랍니다.\n 타 공모전 수상작·표절작·모방작은 심사에서 제외되며, 입상 후 판명 시에도 입상이 취소됩니다.\n 시상금은 세금 공제 후 지급됩니다.\n●문의 사항\n- 공모전 사무국 02-334-7005 (평일 09:00–18:00 운영)", //포스터 상세보기
-                "posterInterest": [ //0은 기획/아이디어, 1은 금융/경제, 2는 디자인, 3은 문학/글쓰기, 4는 문화/예술, 5는 브랜딩/마케팅, 6은 봉사/사회활동, 7은 사진/영상, 8은 창업/스타트업, 9는 체육/건강, 10은 학술/교양, 11은 IT/기술
-                    0,
-                    8,
-                    11
-                ],
-                "dday" : 7,
-                "adminAccept" : 1, //관리자 승인여부
-                "keyword" : "#IT/SW #스타트업",
-                "favoriteNum : 0,
-                "likeNum : 22,
-                "isOnlyUniv : 0 //0이면 지역별 타겟팅, 1이면 대학교 직접입력
-
-            },
-            {
-                "posterIdx": 2,
-                "categoryIdx": 0,
-                "photoUrl": "https://s3.ap-northeast-2.amazonaws.com/project-hs/f0372f8ad1a742388231172f05533b8f.png",
-                "thumbPhotoUrl" : "https://project-hs.s3.ap-northeast-2.amazonaws.com/85849fa4b8f2379d7a49013da5694855-thumbnail",
-                "photoUrl2": null,
-                "posterName": "제4회 레진코믹스 세계만화공모전",
-                "posterRegDate": "2019-01-22 00:44:29",
-                "posterStartDate": "2018-11-02 00:00:00",
-                "posterEndDate": "2019-02-11 23:59:59",
-                "posterWebSite": "https://www.lezhin.com/ko/contest/2018",
-                "posterWebSite2": null,
-                //"isSeek": 0,
-                "outline": "세계만화를 이끄는 힘, 그리고 당신의 힘! 글로벌 웹툰 플랫폼 레진코믹스와 함께 세계에 도전하세요!",
-                "target": "참가자격 제한없음",
-                "period": "5월 ~ 6월", //활동기간
-                "benefit": "총 상금 1억원, 대상(1명) : 5천만원, 최우수상(1명) : 1천만원, 우수상(8명) : 5백만원, ※ 레진코믹스 연재 기회",
-                "documentDate": "23:59", //지원마감시간
-                "contentIdx": 200,
-                "hostIdx": 30000,
-                "posterDetail": "○ 공모개요\n   세계만화를 이끄는 힘, 그리고 당신의 힘! 글로벌 웹툰 플랫폼 레진코믹스와 함께 세계에 도전하세요!\n\n\n○ 공모주제\n   - 장르 제한 없음 (전연령 & 성인)\n   - 중복응모 가능 (단, 타 공모전과 중복수상은 불가)\n   - 응모작품 수 제한 없음\n\n\n○ 기간 및 일정\n  접수기간 : 2018년 11월 2일 ~ 2019년 2월 11일 (23시 59분 59초 마감), \n   - 수상발표 : 2019년 3월 22일\n\n\n○ 지원자격\n   - 참가자격 제한없음\n     (단, 성인작품은 만 19세 이상)\n\n\n○ 공모분야\n   - 만화, 웹툰\n\n\n○ 접수방법\n   - 이메일 제출 : contest@lezhin.com\n\n\n○ 출품규격\n   - 완성원고 2화이상 / 스크롤뷰 / 가로 1280px / JPG 포맷 / 화당 컷 수 제한 없음\n\n\n○ 제출서류\n   - 신청서 : 첨부파일 참조\n\n\n○ 시상내역\n   총 상금 1억원, 대상(1명) : 5천만원, 최우수상(1명) : 1천만원, 우수상(8명) : 5백만원, ※ 레진코믹스 연재 기회\n\n\n○ 유의사항\n   - 자세한 사항은 공모전 페이지 참조\n\n\n○ 문의\n   - 공모전 페이지 : https://www.lezhin.com/ko/contest/2018\n",
-                "posterInterest": [
-                    0,
-                    2,
-                    3,
-                    4
-                ],
-                "dday" : 7,
-                "adminAccept" : 1,
-                "keyword" : "#IT/SW #스타트업",
-                "favoriteNum : 0,
-                "likeNum : 22
-                "isOnlyUniv : 0
-            }
-        ],
-        "userCnt": 5 //유저가 오늘 스와이프한 포스터 개수 //포스터 다 넘기면 5 + 도착한 포스터의 개수 가 오늘 스와이프한 총 포스터의 개수
-    }
-}
-```
-
-DB 에러
-
-```
-{
-    "status": 600,
-    "message": "데이터베이스 에러",
-    "data": null
+            "idx": 0,
+            "img": "https://www.google.com/url?sa=i&rct=j&q=&esrc=s&source=images&cd=&ved=2ahUKEwjKtMeC4v_lAhWyyYsBHYbLCYAQjRx6BAgBEAQ&url=http%3A%2F%2Flounge-b.co.kr%2Fcategory%2F%25EC%2597%25AC%25EC%2584%25B1%25EA%25B0%2580%25EB%25B0%25A9%2F56%2F&psig=AOvVaw2vQu1vhKGHc_IGK4FdxNQn&ust=1574578993911578",
+            "sellerImg": "https://www.google.com/imgres?imgurl=https%3A%2F%2Fwww.ohmycompany.com%2Fuploads%2Freward%2FREWARD_20190621040449717.jpg&imgrefurl=https%3A%2F%2Fwww.ohmycompany.com%2Freward%2F7005&docid=rZGEDqQmW2PX2M&tbnid=LuPXYHaZSujE8M%3A&vet=10ahUKEwiol9ek4v_lAhWWad4KHd2eBygQMwj4ASgDMAM..i&w=692&h=418&client=safari&bih=753&biw=1440&q=꽃&ved=0ahUKEwiol9ek4v_lAhWWad4KHd2eBygQMwj4ASgDMAM&iact=mrc&uact=8",
+            "seller": "셀러123",
+            "desc": "베이지색 가죽 가방",
+            "isStar": true
+        }
 }
 ```
 
